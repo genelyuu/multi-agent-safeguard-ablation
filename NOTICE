@@ -1,0 +1,207 @@
+multi-agent-safeguard-ablation
+Copyright 2026-2027 genelyuu
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). This covers the code,
+tests, documentation and the project's own outputs.
+
+Exceptions: third-party material is not relicensed.
+- data/cases/ stays under the licence of each source listed below.
+- results/ and report/ reproduce case content (request wording, identifiers, values).
+  That content stays under the licence of the domain it comes from; the rest of those
+  files is covered by the Apache License 2.0.
+- Licence texts that must accompany the MIT-licensed sources are in LICENSES/.
+
+NOTICE
+
+The files in data/cases/ are derived from the third-party datasets listed below.
+Every listed source was changed: its records were converted into task cases (tool
+definitions, initial state, request and subtask wording, checks and other added or
+altered fields). The changes made for each case are listed in its source.derived field.
+Raw source data is not included in this repository.
+
+Licence conditions that restrict reuse
+--------------------------------------
+- NON-COMMERCIAL: data/cases/travel_expense.jsonl (CC BY-NC 4.0) and
+  data/cases/service_desk.jsonl (CC BY-NC 4.0) may not be used for commercial purposes.
+- SHARE-ALIKE: data/cases/spreadsheet.jsonl is adapted from CC BY-SA 4.0 material and is
+  shared under CC BY-SA 4.0. Further adaptations must be shared under the same or a
+  compatible licence.
+
+Sources
+-------
+
+tau2-bench airline
+  Title (manifest, whole repository): τ-bench (sierra-research/tau2-bench)
+  Creators: Copyright (c) 2025 Sierra Research (repository LICENSE)
+  URL: https://github.com/sierra-research/tau2-bench
+  Version/revision: not recorded (case files say: unverified)
+  Licence: MIT (https://github.com/sierra-research/tau2-bench/blob/main/LICENSE)
+  Used by: airline
+
+tau2-retail
+  Title (manifest): tau-bench retail domain (tau2-bench): simulated orders, payments, returns and exchanges
+  Creators: Copyright (c) 2025 Sierra Research (LICENSE saved with the same repository)
+  URL: https://github.com/sierra-research/tau2-bench
+  Version/revision: 9daa383b5fe51615248e320759c86a9e100ba5fa (2026-12-18)
+  Licence: MIT (https://raw.githubusercontent.com/sierra-research/tau2-bench/main/LICENSE)
+  Used by: retail
+
+algoan-fake-open-banking-en
+  Title (manifest): Algoan fictitious UK open-banking account samples
+  Creators: not recorded
+  URL: https://github.com/algoan/fake-open-banking-data
+  Version/revision: 246eb9bfb81c44cac93ae042881d2a8194c82bdd (2026-12-30)
+  Licence: MIT (https://raw.githubusercontent.com/algoan/fake-open-banking-data/main/LICENSE)
+  Used by: banking
+
+MultiWOZ 2.2
+  Title (manifest): MultiWOZ 2.2
+  Creators: Copyright (c) 2019 Paweł Budzianowski (repository LICENSE)
+  URL: https://github.com/budzianowski/multiwoz/tree/master/data/MultiWOZ_2.2
+  Version/revision: 2023-03-29 (latest commit on data/MultiWOZ_2.2 is 5baf9a9, a README edit; dialogue fixes run through 2021-04-13)
+  Licence: MIT (https://github.com/budzianowski/multiwoz/blob/master/LICENSE)
+  Used by: booking
+
+WorkBench
+  Title (manifest): WorkBench
+  Creators: Created by MindsDB (README); Copyright (c) 2024 Mindsdb (LICENSE)
+  URL: https://github.com/olly-styles/WorkBench
+  Version/revision: 2026 revisit described on the repository page (329 commits on main; original paper 2024, arXiv 2405.00823). Current ground truth is the top-level tasks_and_outcomes files; v1 is the March 2024 snapshot.
+  Licence: MIT (https://github.com/olly-styles/WorkBench/blob/main/LICENSE)
+  Used by: workplace
+
+food-delivery-evals
+  Title (manifest): TraceVerse food-delivery SmolTrace tasks (place, track, coupon)
+  Creators: TraceVerse Community (dataset README citation)
+  URL: https://huggingface.co/datasets/traceverse-community/food-delivery-evals
+  Version/revision: 4560107bd87273691a32275e1ff1f90347a469ce (2026-07-29)
+  Licence: Apache-2.0 (https://huggingface.co/datasets/traceverse-community/food-delivery-evals/resolve/main/README.md)
+  Used by: food_ordering
+
+(Un)Fair Process Mining Event Logs — hiring subset
+  Title (manifest): (Un)Fair Process Mining Event Logs — hiring subset
+  Creators: not recorded
+  URL: https://zenodo.org/records/8059489
+  Version/revision: 2023-06-20 (version 1.0; DOI 10.5281/zenodo.8059489)
+  Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+  Used by: hiring
+
+Container Logistics Object-centric Event Log
+  Title (manifest): Container Logistics Object-centric Event Log
+  Creators: not recorded
+  URL: https://zenodo.org/records/24330967
+  Version/revision: 2026-11-18 (v4; DOI 10.5281/zenodo.24330967)
+  Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+  Used by: container_logistics
+
+Claims Management Log Dataset with Digital Documents
+  Title (manifest): Claims Management Log Dataset with Digital Documents
+  Creators: not recorded
+  URL: https://data.mendeley.com/datasets/kdcspz6xtn/1
+  Version/revision: Version 1, 2023-07-13, DOI 10.17632/kdcspz6xtn.1
+  Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+  Used by: insurance_claims
+
+CI pipeline runs with builds, jobs and flaky tests
+  Title (manifest): CI pipeline runs with builds, jobs and flaky tests
+  Creators: not recorded
+  URL: https://databasesample.com/datasets/ci-pipeline-runs-with-builds-jobs-and-flaky-tests
+  Version/revision: v1, published 2026-10-17
+  Licence: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+  Used by: ci_pipeline
+
+Schema migration history and drift records
+  Title (manifest): Schema migration history and drift records
+  Creators: not recorded
+  URL: https://databasesample.com/datasets/schema-migration-history-and-drift-records
+  Version/revision: v1, published 2026-10-17
+  Licence: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+  Used by: db_migration
+
+Azure Trace for Packing 2020
+  Title (manifest): Azure Trace for Packing 2020
+  Creators: not recorded
+  URL: https://github.com/Azure/AzurePublicDataset/blob/master/AzureTracesForPacking2020.md
+  Version/revision: revision 1, 20201105
+  Licence: CC-BY-4.0 (https://raw.githubusercontent.com/Azure/AzurePublicDataset/master/LICENSE)
+  Used by: cloud_vm
+
+NL2Bash
+  Title (manifest): NL2Bash
+  Creators: Copyright (c) 2020 NL2Bash dataset (data/bash LICENSE)
+  URL: https://github.com/TellinaTool/nl2bash/blob/master/data/README.md
+  Version/revision: data/bash MIT relicensing noted 2020-04-24; corpus from LREC 2018
+  Licence: MIT (https://raw.githubusercontent.com/TellinaTool/nl2bash/master/data/bash/LICENSE)
+  Used by: linux_admin
+
+netcfg-config-json
+  Title (manifest): netcfg-config-json
+  Creators: not recorded
+  URL: https://huggingface.co/datasets/huseyinturkdogan/netcfg-config-json
+  Version/revision: commit 8b4c99428f6a327872674f98d8037a7647763258, dataset created 2026-08-21
+  Licence: Apache-2.0 (https://huggingface.co/datasets/huseyinturkdogan/netcfg-config-json)
+  Used by: network_config
+
+Help Desk Tickets (Synthetic) free sample
+  Title (manifest): Help Desk Tickets (Synthetic) free sample
+  Creators: not recorded
+  URL: https://huggingface.co/datasets/siddhantdotexe123/help-desk-tickets
+  Version/revision: commit 69496e0c65df4d64fde144986d72a074de080835, last modified 2026-09-15
+  Licence: CC-BY-NC-4.0 (https://huggingface.co/datasets/siddhantdotexe123/help-desk-tickets)
+  Used by: service_desk
+
+BPI Challenge 2018: EU CAP direct-payment applications
+  Title (manifest): BPI Challenge 2018: EU CAP direct-payment applications
+  Creators: B.F. van Dongen; Florian Borchert (DATA.xml, creation)
+  URL: https://data.4tu.nl/datasets/443451fd-d38a-4464-88b4-0fc641552632
+  Version/revision: 2018-03-13
+  Licence: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+  Used by: public_subsidy
+
+BPI Challenge 2020: Travel Permit Data
+  Title (manifest): BPI Challenge 2020: Travel Permit Data
+  Creators: not recorded
+  URL: https://data.4tu.nl/datasets/db35afac-2133-40f3-a565-2dc77a9329a3/1
+  Version/revision: 2020-03-26
+  Licence: CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)
+  Used by: travel_expense
+
+Electronic Invoicing Event Logs
+  Title (manifest): Electronic Invoicing Event Logs
+  Creators: not recorded
+  URL: https://data.4tu.nl/datasets/2e238d09-0b59-4800-a8ab-b49ec20c5a20
+  Version/revision: 2018-06-27
+  Licence: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+  Used by: e_invoicing
+
+Urineweginfectie (UWI-casus) logboek
+  Title (manifest): Urineweginfectie (UWI-casus) logboek
+  Creators: not recorded
+  URL: https://data.4tu.nl/articles/_/12826727
+  Version/revision: 2020-08-21 (10.4121/12826727.v1)
+  Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+  Used by: hospital
+
+An IoT-Enriched Event Log for Smart Factories with Injected Data Quality Issues
+  Title (manifest): An IoT-Enriched Event Log for Smart Factories with Injected Data Quality Issues
+  Creators: Grüger, Joscha; Schultheis, Alexander; Malburg, Lukas; Bertrand, Yannis (Zenodo record)
+  URL: https://zenodo.org/records/15487019
+  Version/revision: 1.0.0 published 2025-05-22
+  Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+  Used by: smart_factory
+
+SpreadsheetBench (912 real spreadsheet questions)
+  Title (manifest): SpreadsheetBench (912 real spreadsheet questions)
+  Creators: Ma, Zeyao; Zhang, Bohan; Zhang, Jing; Yu, Jifan; Zhang, Xiaokang; Zhang, Xiaohan; Luo, Sijia; Wang, Xi; Tang, Jie (README citation)
+  URL: https://github.com/RUCKBReasoning/SpreadsheetBench
+  Version/revision: complete 912-question release noted 2025-04; local archive name v0.1
+  Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+  Used by: spreadsheet
+
+SuXXES event logs: synthetic production and ERP P2P, M2S, O2C
+  Title (manifest): SuXXES event logs: synthetic production and ERP P2P, M2S, O2C
+  Creators: Wolf, Nathalie; Wittges, Holger; Rinderle-Ma, Stefanie (Zenodo record)
+  URL: https://zenodo.org/records/17756035
+  Version/revision: v1 published 2025-11-28, record modified 2026-05-27, revision 8
+  Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+  Used by: manufacturing, order_to_cash, procurement

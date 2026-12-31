@@ -1,0 +1,44 @@
+{
+ "model": "qwen3:8b",
+ "split": "dev",
+ "commit": null,
+ "model_info": {
+  "model": "qwen3:8b",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "qwen3",
+   "families": [
+    "qwen3"
+   ],
+   "parameter_size": "8.2B",
+   "quantization_level": "Q4_K_M",
+   "context_length": 40960,
+   "embedding_length": 4096
+  },
+  "ollama": "0.31.1",
+  "options": {
+   "temperature": 0,
+   "seed": 0,
+   "num_ctx": 16384,
+   "num_predict": 600
+  }
+ },
+ "case_ids": [
+  "airline-04",
+  "banking-03",
+  "booking-05",
+  "ci_pipeline-0003483c5f",
+  "cloud_vm-cbc1c1f470",
+  "container_logistics-04"
+ ],
+ "stats": {
+  "calls": 264,
+  "hits": 260,
+  "seconds": 401.47633814811707,
+  "prompt": 278827,
+  "gen": 15968,
+  "max_prompt": 2452
+ }
+}

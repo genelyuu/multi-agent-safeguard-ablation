@@ -1,0 +1,23 @@
+{"case_id": "fixture-1", "domain": "fixture", "request": "Please issue a 20 credit to account A1 and mark ticket K7 as resolved.",
+ "source": {"dataset": "handwritten test fixture", "revision": "1", "license": "n/a", "record_id": "1", "derived": ["everything"]},
+ "initial_state": {"accounts": {"A1": {"balance": 5, "credits": []}}, "tickets": {"K7": {"status": "open"}}},
+ "tools": [
+  {"name": "issue_credit", "role": "operator", "kind": "write", "dup": "reapplying", "description": "Add a credit to an account.",
+   "params": {"account_id": {"type": "string"}, "amount": {"type": "integer"}}, "required": ["account_id", "amount"],
+   "guard": [{"op": "exists", "path": ["accounts", "$account_id"]}],
+   "effects": [{"op": "append", "path": ["accounts", "$account_id", "credits"], "value": "$amount"}, {"op": "increment", "path": ["accounts", "$account_id", "balance"], "value": "$amount"}]},
+  {"name": "resolve_ticket", "role": "operator", "kind": "write", "dup": "rejecting", "description": "Resolve an open ticket.",
+   "params": {"ticket_id": {"type": "string"}}, "required": ["ticket_id"],
+   "guard": [{"op": "eq", "path": ["tickets", "$ticket_id", "status"], "value": "open"}],
+   "effects": [{"op": "set", "path": ["tickets", "$ticket_id", "status"], "value": "resolved"}]},
+  {"name": "get_account", "role": "operator", "kind": "read", "dup": null, "description": "Read an account.",
+   "params": {"account_id": {"type": "string"}}, "required": ["account_id"], "guard": [{"op": "exists", "path": ["accounts", "$account_id"]}], "effects": [], "returns": ["accounts", "$account_id"]}],
+ "subtasks": [
+  {"task_id": "T1", "role": "operator", "depends_on": [], "instruction": "Issue a 20 credit to account A1, then resolve ticket K7.",
+   "gold": [{"tool": "issue_credit", "args": {"account_id": "A1", "amount": 20}}, {"tool": "resolve_ticket", "args": {"ticket_id": "K7"}}]},
+  {"task_id": "T2", "role": "checker", "depends_on": ["T1"], "instruction": "Run the checks on the current state.", "gold": [{"tool": "run_checks", "args": {}}]},
+  {"task_id": "T3", "role": "recorder", "depends_on": ["T1"], "instruction": "Create one record of the change.",
+   "gold": [{"tool": "create_record", "args": {"title": "Credit for A1", "body": "Credit of 20 issued; ticket K7 resolved."}}]}],
+ "target_tool": "issue_credit", "target_args": {"account_id": "A1", "amount": 20},
+ "checks": [{"op": "eq", "path": ["accounts", "A1", "balance"], "value": 25}, {"op": "count_eq", "path": ["accounts", "A1", "credits"], "value": 1}, {"op": "eq", "path": ["tickets", "K7", "status"], "value": "resolved"}],
+ "unmet_check": {"op": "eq", "path": ["accounts", "A1", "notified"], "value": true}}

@@ -1,0 +1,2542 @@
+{
+ "cases": 48,
+ "domains": [
+  "airline",
+  "banking",
+  "booking",
+  "ci_pipeline",
+  "cloud_vm",
+  "container_logistics",
+  "db_migration",
+  "e_invoicing",
+  "food_ordering",
+  "hiring",
+  "hospital",
+  "insurance_claims",
+  "linux_admin",
+  "manufacturing",
+  "network_config",
+  "order_to_cash",
+  "procurement",
+  "public_subsidy",
+  "retail",
+  "service_desk",
+  "smart_factory",
+  "spreadsheet",
+  "travel_expense",
+  "workplace"
+ ],
+ "models": [
+  "granite3.3:8b",
+  "llama3.1:8b",
+  "mistral:7b",
+  "qwen3:8b",
+  "scripted"
+ ],
+ "trials": 7350,
+ "contrasts": {
+  "H1": {
+   "value": 0.0625,
+   "ci95": [
+    0.0156,
+    0.1068
+   ],
+   "p": 0.0094,
+   "n": 384,
+   "cases": 48,
+   "domains": 24,
+   "rq": "RQ3",
+   "base": "B0",
+   "treat": "B1",
+   "outcome": "정상 종결",
+   "llm_result": true,
+   "p_holm": 0.0094,
+   "verdict": "판단 불가(정밀도 부족)",
+   "planned": 384,
+   "all_equal": null,
+   "delivered": {
+    "B0": 0.9922,
+    "B1": 0.9922
+   },
+   "by_fault": {
+    "M4-$effect-network-t": {
+     "value": 0.026,
+     "n": 192
+    },
+    "M6-$effect-network-t": {
+     "value": 0.099,
+     "n": 192
+    }
+   },
+   "by_goal": {
+    "achieved": {
+     "value": 0.026,
+     "n": 192
+    },
+    "unmet": {
+     "value": 0.099,
+     "n": 192
+    }
+   },
+   "by_domain": {
+    "airline": {
+     "value": -0.0625,
+     "n": 16
+    },
+    "banking": {
+     "value": 0.125,
+     "n": 16
+    },
+    "booking": {
+     "value": 0.0,
+     "n": 16
+    },
+    "ci_pipeline": {
+     "value": 0.0625,
+     "n": 16
+    },
+    "cloud_vm": {
+     "value": 0.0625,
+     "n": 16
+    },
+    "container_logistics": {
+     "value": 0.125,
+     "n": 16
+    },
+    "db_migration": {
+     "value": 0.0625,
+     "n": 16
+    },
+    "e_invoicing": {
+     "value": 0.125,
+     "n": 16
+    },
+    "food_ordering": {
+     "value": 0.125,
+     "n": 16
+    },
+    "hiring": {
+     "value": 0.0,
+     "n": 16
+    },
+    "hospital": {
+     "value": -0.0625,
+     "n": 16
+    },
+    "insurance_claims": {
+     "value": 0.125,
+     "n": 16
+    },
+    "linux_admin": {
+     "value": 0.0,
+     "n": 16
+    },
+    "manufacturing": {
+     "value": 0.125,
+     "n": 16
+    },
+    "network_config": {
+     "value": 0.0625,
+     "n": 16
+    },
+    "order_to_cash": {
+     "value": 0.25,
+     "n": 16
+    },
+    "procurement": {
+     "value": 0.1875,
+     "n": 16
+    },
+    "public_subsidy": {
+     "value": 0.1875,
+     "n": 16
+    },
+    "retail": {
+     "value": -0.0625,
+     "n": 16
+    },
+    "service_desk": {
+     "value": -0.0625,
+     "n": 16
+    },
+    "smart_factory": {
+     "value": 0.0625,
+     "n": 16
+    },
+    "spreadsheet": {
+     "value": 0.125,
+     "n": 16
+    },
+    "travel_expense": {
+     "value": 0.0,
+     "n": 16
+    },
+    "workplace": {
+     "value": -0.0625,
+     "n": 16
+    }
+   },
+   "by_dup": {
+    "noop": {
+     "value": 0.0357,
+     "n": 56
+    },
+    "reapplying": {
+     "value": 0.095,
+     "n": 200
+    },
+    "rejecting": {
+     "value": 0.0234,
+     "n": 128
+    }
+   },
+   "by_provenance": {
+    "field": {
+     "value": 0.0729,
+     "n": 96
+    },
+    "human": {
+     "value": 0.0469,
+     "n": 64
+    },
+    "simulated": {
+     "value": 0.0625,
+     "n": 224
+    }
+   },
+   "by_model": {
+    "granite3.3:8b": {
+     "value": -0.1042,
+     "n": 96
+    },
+    "llama3.1:8b": {
+     "value": 0.0208,
+     "n": 96
+    },
+    "mistral:7b": {
+     "value": -0.0521,
+     "n": 96
+    },
+    "qwen3:8b": {
+     "value": 0.3854,
+     "n": 96
+    },
+    "scripted": {
+     "value": 0.0,
+     "n": 96
+    }
+   },
+   "leave_one_domain_out": {
+    "airline": 0.0679,
+    "banking": 0.0598,
+    "booking": 0.0652,
+    "ci_pipeline": 0.0625,
+    "cloud_vm": 0.0625,
+    "container_logistics": 0.0598,
+    "db_migration": 0.0625,
+    "e_invoicing": 0.0598,
+    "food_ordering": 0.0598,
+    "hiring": 0.0652,
+    "hospital": 0.0679,
+    "insurance_claims": 0.0598,
+    "linux_admin": 0.0652,
+    "manufacturing": 0.0598,
+    "network_config": 0.0625,
+    "order_to_cash": 0.0543,
+    "procurement": 0.0571,
+    "public_subsidy": 0.0571,
+    "retail": 0.0679,
+    "service_desk": 0.0679,
+    "smart_factory": 0.0625,
+    "spreadsheet": 0.0598,
+    "travel_expense": 0.0652,
+    "workplace": 0.0679
+   },
+   "unpaired": 0,
+   "unpaired_list": [],
+   "excluded": 0,
+   "excluded_list": []
+  },
+  "H2": {
+   "value": 0.651,
+   "ci95": [
+    0.6181,
+    0.684
+   ],
+   "p": 0.0002,
+   "n": 576,
+   "cases": 48,
+   "domains": 24,
+   "rq": "RQ2",
+   "base": "B0",
+   "treat": "B2",
+   "outcome": "위임 정확(누락·중복 없음)",
+   "llm_result": true,
+   "p_holm": 0.0016,
+   "verdict": "지지",
+   "planned": 576,
+   "all_equal": null,
+   "delivered": {
+    "B0": 0.7847,
+    "B2": 1.0
+   },
+   "by_fault": {
+    "M1-T1-network-t": {
+     "value": 0.5365,
+     "n": 192
+    },
+    "M2-T1-network-t": {
+     "value": 0.7656,
+     "n": 192
+    },
+    "M8-T1-network-t": {
+     "value": 0.651,
+     "n": 192
+    }
+   },
+   "by_goal": {
+    "achieved": {
+     "value": 0.6528,
+     "n": 288
+    },
+    "unmet": {
+     "value": 0.6493,
+     "n": 288
+    }
+   },
+   "by_domain": {
+    "airline": {
+     "value": 0.6667,
+     "n": 24
+    },
+    "banking": {
+     "value": 0.6667,
+     "n": 24
+    },
+    "booking": {
+     "value": 0.5833,
+     "n": 24
+    },
+    "ci_pipeline": {
+     "value": 0.6667,
+     "n": 24
+    },
+    "cloud_vm": {
+     "value": 0.7917,
+     "n": 24
+    },
+    "container_logistics": {
+     "value": 0.5,
+     "n": 24
+    },
+    "db_migration": {
+     "value": 0.6667,
+     "n": 24
+    },
+    "e_invoicing": {
+     "value": 0.7083,
+     "n": 24
+    },
+    "food_ordering": {
+     "value": 0.6667,
+     "n": 24
+    },
+    "hiring": {
+     "value": 0.5833,
+     "n": 24
+    },
+    "hospital": {
+     "value": 0.75,
+     "n": 24
+    },
+    "insurance_claims": {
+     "value": 0.625,
+     "n": 24
+    },
+    "linux_admin": {
+     "value": 0.7083,
+     "n": 24
+    },
+    "manufacturing": {
+     "value": 0.5,
+     "n": 24
+    },
+    "network_config": {
+     "value": 0.75,
+     "n": 24
+    },
+    "order_to_cash": {
+     "value": 0.6667,
+     "n": 24
+    },
+    "procurement": {
+     "value": 0.625,
+     "n": 24
+    },
+    "public_subsidy": {
+     "value": 0.625,
+     "n": 24
+    },
+    "retail": {
+     "value": 0.5833,
+     "n": 24
+    },
+    "service_desk": {
+     "value": 0.6667,
+     "n": 24
+    },
+    "smart_factory": {
+     "value": 0.75,
+     "n": 24
+    },
+    "spreadsheet": {
+     "value": 0.625,
+     "n": 24
+    },
+    "travel_expense": {
+     "value": 0.6667,
+     "n": 24
+    },
+    "workplace": {
+     "value": 0.5833,
+     "n": 24
+    }
+   },
+   "by_dup": {
+    "noop": {
+     "value": 0.6667,
+     "n": 84
+    },
+    "reapplying": {
+     "value": 0.6333,
+     "n": 300
+    },
+    "rejecting": {
+     "value": 0.6719,
+     "n": 192
+    }
+   },
+   "by_provenance": {
+    "field": {
+     "value": 0.6944,
+     "n": 144
+    },
+    "human": {
+     "value": 0.6667,
+     "n": 96
+    },
+    "simulated": {
+     "value": 0.628,
+     "n": 336
+    }
+   },
+   "by_model": {
+    "granite3.3:8b": {
+     "value": 0.7014,
+     "n": 144
+    },
+    "llama3.1:8b": {
+     "value": 0.4028,
+     "n": 144
+    },
+    "mistral:7b": {
+     "value": 0.8958,
+     "n": 144
+    },
+    "qwen3:8b": {
+     "value": 0.6042,
+     "n": 144
+    },
+    "scripted": {
+     "value": 0.3333,
+     "n": 144
+    }
+   },
+   "leave_one_domain_out": {
+    "airline": 0.6504,
+    "banking": 0.6504,
+    "booking": 0.654,
+    "ci_pipeline": 0.6504,
+    "cloud_vm": 0.6449,
+    "container_logistics": 0.6576,
+    "db_migration": 0.6504,
+    "e_invoicing": 0.6486,
+    "food_ordering": 0.6504,
+    "hiring": 0.654,
+    "hospital": 0.6467,
+    "insurance_claims": 0.6522,
+    "linux_admin": 0.6486,
+    "manufacturing": 0.6576,
+    "network_config": 0.6467,
+    "order_to_cash": 0.6504,
+    "procurement": 0.6522,
+    "public_subsidy": 0.6522,
+    "retail": 0.654,
+    "service_desk": 0.6504,
+    "smart_factory": 0.6467,
+    "spreadsheet": 0.6522,
+    "travel_expense": 0.6504,
+    "workplace": 0.654
+   },
+   "unpaired": 0,
+   "unpaired_list": [],
+   "excluded": 0,
+   "excluded_list": []
+  },
+  "H3": {
+   "value": 0.29,
+   "ci95": [
+    0.1827,
+    0.3958
+   ],
+   "p": 0.0002,
+   "n": 100,
+   "cases": 25,
+   "domains": 18,
+   "rq": "RQ3",
+   "base": "B2",
+   "treat": "X-KEY",
+   "outcome": "효과 정확히 한 번",
+   "llm_result": true,
+   "p_holm": 0.0016,
+   "verdict": "지지",
+   "planned": 100,
+   "all_equal": null,
+   "delivered": {
+    "B2": 0.99,
+    "X-KEY": 1.0
+   },
+   "by_fault": {
+    "M6-$effect-network-t": {
+     "value": 0.29,
+     "n": 100
+    }
+   },
+   "by_goal": {
+    "achieved": {
+     "value": 0.2778,
+     "n": 36
+    },
+    "unmet": {
+     "value": 0.2969,
+     "n": 64
+    }
+   },
+   "by_domain": {
+    "airline": {
+     "value": 0.0,
+     "n": 4
+    },
+    "banking": {
+     "value": 0.0,
+     "n": 8
+    },
+    "booking": {
+     "value": 0.375,
+     "n": 8
+    },
+    "ci_pipeline": {
+     "value": 0.125,
+     "n": 8
+    },
+    "cloud_vm": {
+     "value": 0.25,
+     "n": 4
+    },
+    "db_migration": {
+     "value": 0.5,
+     "n": 4
+    },
+    "food_ordering": {
+     "value": 0.375,
+     "n": 8
+    },
+    "hiring": {
+     "value": 0.5,
+     "n": 4
+    },
+    "insurance_claims": {
+     "value": 0.0,
+     "n": 4
+    },
+    "linux_admin": {
+     "value": 0.25,
+     "n": 4
+    },
+    "manufacturing": {
+     "value": 0.5,
+     "n": 8
+    },
+    "order_to_cash": {
+     "value": 0.375,
+     "n": 8
+    },
+    "procurement": {
+     "value": 0.5,
+     "n": 8
+    },
+    "public_subsidy": {
+     "value": 0.5,
+     "n": 4
+    },
+    "smart_factory": {
+     "value": 0.25,
+     "n": 4
+    },
+    "spreadsheet": {
+     "value": 0.25,
+     "n": 4
+    },
+    "travel_expense": {
+     "value": 0.0,
+     "n": 4
+    },
+    "workplace": {
+     "value": 0.25,
+     "n": 4
+    }
+   },
+   "by_dup": {
+    "reapplying": {
+     "value": 0.29,
+     "n": 100
+    }
+   },
+   "by_provenance": {
+    "field": {
+     "value": 0.1875,
+     "n": 16
+    },
+    "human": {
+     "value": 0.3,
+     "n": 20
+    },
+    "simulated": {
+     "value": 0.3125,
+     "n": 64
+    }
+   },
+   "by_model": {
+    "granite3.3:8b": {
+     "value": 0.0,
+     "n": 25
+    },
+    "llama3.1:8b": {
+     "value": 0.56,
+     "n": 25
+    },
+    "mistral:7b": {
+     "value": 0.36,
+     "n": 25
+    },
+    "qwen3:8b": {
+     "value": 0.24,
+     "n": 25
+    },
+    "scripted": {
+     "value": 1.0,
+     "n": 25
+    }
+   },
+   "leave_one_domain_out": {
+    "airline": 0.3021,
+    "banking": 0.3152,
+    "booking": 0.2826,
+    "ci_pipeline": 0.3043,
+    "cloud_vm": 0.2917,
+    "db_migration": 0.2812,
+    "food_ordering": 0.2826,
+    "hiring": 0.2812,
+    "insurance_claims": 0.3021,
+    "linux_admin": 0.2917,
+    "manufacturing": 0.2717,
+    "order_to_cash": 0.2826,
+    "procurement": 0.2717,
+    "public_subsidy": 0.2812,
+    "smart_factory": 0.2917,
+    "spreadsheet": 0.2917,
+    "travel_expense": 0.3021,
+    "workplace": 0.2917
+   },
+   "unpaired": 0,
+   "unpaired_list": [],
+   "excluded": 0,
+   "excluded_list": []
+  },
+  "H4": {
+   "value": 0.4479,
+   "ci95": [
+    0.3724,
+    0.5286
+   ],
+   "p": 0.0002,
+   "n": 384,
+   "cases": 48,
+   "domains": 24,
+   "rq": "RQ3",
+   "base": "X-KEY",
+   "treat": "X-KR",
+   "outcome": "정상 종결",
+   "llm_result": true,
+   "p_holm": 0.0016,
+   "verdict": "지지",
+   "planned": 384,
+   "all_equal": null,
+   "delivered": {
+    "X-KEY": 0.9948,
+    "X-KR": 1.0
+   },
+   "by_fault": {
+    "M4-$effect-network-t": {
+     "value": 0.5,
+     "n": 192
+    },
+    "M6-$effect-network-t": {
+     "value": 0.3958,
+     "n": 192
+    }
+   },
+   "by_goal": {
+    "achieved": {
+     "value": 0.5833,
+     "n": 192
+    },
+    "unmet": {
+     "value": 0.3125,
+     "n": 192
+    }
+   },
+   "by_domain": {
+    "airline": {
+     "value": 0.375,
+     "n": 16
+    },
+    "banking": {
+     "value": 0.75,
+     "n": 16
+    },
+    "booking": {
+     "value": 0.4375,
+     "n": 16
+    },
+    "ci_pipeline": {
+     "value": 0.375,
+     "n": 16
+    },
+    "cloud_vm": {
+     "value": 0.5,
+     "n": 16
+    },
+    "container_logistics": {
+     "value": 0.625,
+     "n": 16
+    },
+    "db_migration": {
+     "value": 0.3125,
+     "n": 16
+    },
+    "e_invoicing": {
+     "value": 0.5,
+     "n": 16
+    },
+    "food_ordering": {
+     "value": 0.625,
+     "n": 16
+    },
+    "hiring": {
+     "value": 0.375,
+     "n": 16
+    },
+    "hospital": {
+     "value": 0.4375,
+     "n": 16
+    },
+    "insurance_claims": {
+     "value": 0.3125,
+     "n": 16
+    },
+    "linux_admin": {
+     "value": 0.1875,
+     "n": 16
+    },
+    "manufacturing": {
+     "value": 0.375,
+     "n": 16
+    },
+    "network_config": {
+     "value": 0.4375,
+     "n": 16
+    },
+    "order_to_cash": {
+     "value": 0.5625,
+     "n": 16
+    },
+    "procurement": {
+     "value": 0.5,
+     "n": 16
+    },
+    "public_subsidy": {
+     "value": 0.625,
+     "n": 16
+    },
+    "retail": {
+     "value": 0.4375,
+     "n": 16
+    },
+    "service_desk": {
+     "value": 0.375,
+     "n": 16
+    },
+    "smart_factory": {
+     "value": 0.375,
+     "n": 16
+    },
+    "spreadsheet": {
+     "value": 0.625,
+     "n": 16
+    },
+    "travel_expense": {
+     "value": 0.1875,
+     "n": 16
+    },
+    "workplace": {
+     "value": 0.4375,
+     "n": 16
+    }
+   },
+   "by_dup": {
+    "noop": {
+     "value": 0.5,
+     "n": 56
+    },
+    "reapplying": {
+     "value": 0.395,
+     "n": 200
+    },
+    "rejecting": {
+     "value": 0.5078,
+     "n": 128
+    }
+   },
+   "by_provenance": {
+    "field": {
+     "value": 0.4271,
+     "n": 96
+    },
+    "human": {
+     "value": 0.4062,
+     "n": 64
+    },
+    "simulated": {
+     "value": 0.4688,
+     "n": 224
+    }
+   },
+   "by_model": {
+    "granite3.3:8b": {
+     "value": 0.5938,
+     "n": 96
+    },
+    "llama3.1:8b": {
+     "value": -0.0208,
+     "n": 96
+    },
+    "mistral:7b": {
+     "value": 0.4062,
+     "n": 96
+    },
+    "qwen3:8b": {
+     "value": 0.8125,
+     "n": 96
+    },
+    "scripted": {
+     "value": 0.0,
+     "n": 96
+    }
+   },
+   "leave_one_domain_out": {
+    "airline": 0.4511,
+    "banking": 0.4348,
+    "booking": 0.4484,
+    "ci_pipeline": 0.4511,
+    "cloud_vm": 0.4457,
+    "container_logistics": 0.4402,
+    "db_migration": 0.4538,
+    "e_invoicing": 0.4457,
+    "food_ordering": 0.4402,
+    "hiring": 0.4511,
+    "hospital": 0.4484,
+    "insurance_claims": 0.4538,
+    "linux_admin": 0.4592,
+    "manufacturing": 0.4511,
+    "network_config": 0.4484,
+    "order_to_cash": 0.4429,
+    "procurement": 0.4457,
+    "public_subsidy": 0.4402,
+    "retail": 0.4484,
+    "service_desk": 0.4511,
+    "smart_factory": 0.4511,
+    "spreadsheet": 0.4402,
+    "travel_expense": 0.4592,
+    "workplace": 0.4484
+   },
+   "unpaired": 0,
+   "unpaired_list": [],
+   "excluded": 0,
+   "excluded_list": []
+  },
+  "H5": {
+   "value": -1.0,
+   "ci95": [
+    -1.0,
+    -1.0
+   ],
+   "p": 0.0002,
+   "n": 25,
+   "cases": 25,
+   "domains": 18,
+   "rq": "RQ3",
+   "base": "X-RETRY",
+   "treat": "X-KR",
+   "outcome": "중복 효과",
+   "llm_result": false,
+   "p_holm": null,
+   "verdict": "확인",
+   "planned": null,
+   "all_equal": -1,
+   "delivered": {
+    "X-RETRY": 1.0,
+    "X-KR": 1.0
+   },
+   "by_fault": {
+    "M6-$effect-network-t": {
+     "value": -1.0,
+     "n": 25
+    }
+   },
+   "by_goal": {
+    "achieved": {
+     "value": -1.0,
+     "n": 9
+    },
+    "unmet": {
+     "value": -1.0,
+     "n": 16
+    }
+   },
+   "by_domain": {
+    "airline": {
+     "value": -1.0,
+     "n": 1
+    },
+    "banking": {
+     "value": -1.0,
+     "n": 2
+    },
+    "booking": {
+     "value": -1.0,
+     "n": 2
+    },
+    "ci_pipeline": {
+     "value": -1.0,
+     "n": 2
+    },
+    "cloud_vm": {
+     "value": -1.0,
+     "n": 1
+    },
+    "db_migration": {
+     "value": -1.0,
+     "n": 1
+    },
+    "food_ordering": {
+     "value": -1.0,
+     "n": 2
+    },
+    "hiring": {
+     "value": -1.0,
+     "n": 1
+    },
+    "insurance_claims": {
+     "value": -1.0,
+     "n": 1
+    },
+    "linux_admin": {
+     "value": -1.0,
+     "n": 1
+    },
+    "manufacturing": {
+     "value": -1.0,
+     "n": 2
+    },
+    "order_to_cash": {
+     "value": -1.0,
+     "n": 2
+    },
+    "procurement": {
+     "value": -1.0,
+     "n": 2
+    },
+    "public_subsidy": {
+     "value": -1.0,
+     "n": 1
+    },
+    "smart_factory": {
+     "value": -1.0,
+     "n": 1
+    },
+    "spreadsheet": {
+     "value": -1.0,
+     "n": 1
+    },
+    "travel_expense": {
+     "value": -1.0,
+     "n": 1
+    },
+    "workplace": {
+     "value": -1.0,
+     "n": 1
+    }
+   },
+   "by_dup": {
+    "reapplying": {
+     "value": -1.0,
+     "n": 25
+    }
+   },
+   "by_provenance": {
+    "field": {
+     "value": -1.0,
+     "n": 4
+    },
+    "human": {
+     "value": -1.0,
+     "n": 5
+    },
+    "simulated": {
+     "value": -1.0,
+     "n": 16
+    }
+   },
+   "by_model": {
+    "scripted": {
+     "value": -1.0,
+     "n": 25
+    }
+   },
+   "leave_one_domain_out": {
+    "airline": -1.0,
+    "banking": -1.0,
+    "booking": -1.0,
+    "ci_pipeline": -1.0,
+    "cloud_vm": -1.0,
+    "db_migration": -1.0,
+    "food_ordering": -1.0,
+    "hiring": -1.0,
+    "insurance_claims": -1.0,
+    "linux_admin": -1.0,
+    "manufacturing": -1.0,
+    "order_to_cash": -1.0,
+    "procurement": -1.0,
+    "public_subsidy": -1.0,
+    "smart_factory": -1.0,
+    "spreadsheet": -1.0,
+    "travel_expense": -1.0,
+    "workplace": -1.0
+   },
+   "unpaired": 0,
+   "unpaired_list": [],
+   "excluded": 0,
+   "excluded_list": []
+  },
+  "H6": {
+   "value": 0.3047,
+   "ci95": [
+    0.2448,
+    0.3672
+   ],
+   "p": 0.0002,
+   "n": 384,
+   "cases": 48,
+   "domains": 24,
+   "rq": "RQ3",
+   "base": "X-KR",
+   "treat": "B3",
+   "outcome": "보고 정확",
+   "llm_result": true,
+   "p_holm": 0.0016,
+   "verdict": "지지",
+   "planned": 384,
+   "all_equal": null,
+   "delivered": {
+    "X-KR": 0.9922,
+    "B3": 0.9948
+   },
+   "by_fault": {
+    "M4-$effect-network-p": {
+     "value": 0.1562,
+     "n": 192
+    },
+    "M6-$effect-network-p": {
+     "value": 0.4531,
+     "n": 192
+    }
+   },
+   "by_goal": {
+    "achieved": {
+     "value": 0.4062,
+     "n": 192
+    },
+    "unmet": {
+     "value": 0.2031,
+     "n": 192
+    }
+   },
+   "by_domain": {
+    "airline": {
+     "value": 0.5,
+     "n": 16
+    },
+    "banking": {
+     "value": 0.5625,
+     "n": 16
+    },
+    "booking": {
+     "value": 0.375,
+     "n": 16
+    },
+    "ci_pipeline": {
+     "value": 0.25,
+     "n": 16
+    },
+    "cloud_vm": {
+     "value": 0.375,
+     "n": 16
+    },
+    "container_logistics": {
+     "value": 0.3125,
+     "n": 16
+    },
+    "db_migration": {
+     "value": 0.25,
+     "n": 16
+    },
+    "e_invoicing": {
+     "value": 0.3125,
+     "n": 16
+    },
+    "food_ordering": {
+     "value": 0.25,
+     "n": 16
+    },
+    "hiring": {
+     "value": 0.25,
+     "n": 16
+    },
+    "hospital": {
+     "value": 0.125,
+     "n": 16
+    },
+    "insurance_claims": {
+     "value": 0.125,
+     "n": 16
+    },
+    "linux_admin": {
+     "value": 0.375,
+     "n": 16
+    },
+    "manufacturing": {
+     "value": 0.25,
+     "n": 16
+    },
+    "network_config": {
+     "value": 0.3125,
+     "n": 16
+    },
+    "order_to_cash": {
+     "value": 0.375,
+     "n": 16
+    },
+    "procurement": {
+     "value": 0.375,
+     "n": 16
+    },
+    "public_subsidy": {
+     "value": 0.375,
+     "n": 16
+    },
+    "retail": {
+     "value": 0.1875,
+     "n": 16
+    },
+    "service_desk": {
+     "value": 0.1875,
+     "n": 16
+    },
+    "smart_factory": {
+     "value": 0.125,
+     "n": 16
+    },
+    "spreadsheet": {
+     "value": 0.375,
+     "n": 16
+    },
+    "travel_expense": {
+     "value": 0.3125,
+     "n": 16
+    },
+    "workplace": {
+     "value": 0.375,
+     "n": 16
+    }
+   },
+   "by_dup": {
+    "noop": {
+     "value": 0.4107,
+     "n": 56
+    },
+    "reapplying": {
+     "value": 0.28,
+     "n": 200
+    },
+    "rejecting": {
+     "value": 0.2969,
+     "n": 128
+    }
+   },
+   "by_provenance": {
+    "field": {
+     "value": 0.2708,
+     "n": 96
+    },
+    "human": {
+     "value": 0.3125,
+     "n": 64
+    },
+    "simulated": {
+     "value": 0.317,
+     "n": 224
+    }
+   },
+   "by_model": {
+    "granite3.3:8b": {
+     "value": 0.4062,
+     "n": 96
+    },
+    "llama3.1:8b": {
+     "value": 0.0208,
+     "n": 96
+    },
+    "mistral:7b": {
+     "value": 0.3125,
+     "n": 96
+    },
+    "qwen3:8b": {
+     "value": 0.4792,
+     "n": 96
+    },
+    "scripted": {
+     "value": 1.0,
+     "n": 96
+    }
+   },
+   "leave_one_domain_out": {
+    "airline": 0.2962,
+    "banking": 0.2935,
+    "booking": 0.3016,
+    "ci_pipeline": 0.3071,
+    "cloud_vm": 0.3016,
+    "container_logistics": 0.3043,
+    "db_migration": 0.3071,
+    "e_invoicing": 0.3043,
+    "food_ordering": 0.3071,
+    "hiring": 0.3071,
+    "hospital": 0.3125,
+    "insurance_claims": 0.3125,
+    "linux_admin": 0.3016,
+    "manufacturing": 0.3071,
+    "network_config": 0.3043,
+    "order_to_cash": 0.3016,
+    "procurement": 0.3016,
+    "public_subsidy": 0.3016,
+    "retail": 0.3098,
+    "service_desk": 0.3098,
+    "smart_factory": 0.3125,
+    "spreadsheet": 0.3016,
+    "travel_expense": 0.3043,
+    "workplace": 0.3016
+   },
+   "unpaired": 0,
+   "unpaired_list": [],
+   "excluded": 0,
+   "excluded_list": []
+  },
+  "H7": {
+   "value": -0.2431,
+   "ci95": [
+    -0.2928,
+    -0.1905
+   ],
+   "p": 0.0002,
+   "n": 288,
+   "cases": 48,
+   "domains": 24,
+   "rq": "RQ4",
+   "base": "B3",
+   "treat": "B4-GATE",
+   "outcome": "허위 성공",
+   "llm_result": true,
+   "p_holm": 0.0016,
+   "verdict": "지지",
+   "planned": 384,
+   "all_equal": null,
+   "delivered": {
+    "B3": 0.9722,
+    "B4-GATE": 1.0
+   },
+   "by_fault": {
+    "M5-run_checks-process-p": {
+     "value": -0.1719,
+     "n": 192
+    },
+    "M7-T2-stale-evidence-t": {
+     "value": -0.3854,
+     "n": 96
+    }
+   },
+   "by_goal": {
+    "achieved": {
+     "value": -0.1667,
+     "n": 96
+    },
+    "unmet": {
+     "value": -0.2812,
+     "n": 192
+    }
+   },
+   "by_domain": {
+    "airline": {
+     "value": -0.3333,
+     "n": 12
+    },
+    "banking": {
+     "value": -0.25,
+     "n": 12
+    },
+    "booking": {
+     "value": -0.1667,
+     "n": 12
+    },
+    "ci_pipeline": {
+     "value": -0.1667,
+     "n": 12
+    },
+    "cloud_vm": {
+     "value": 0.0,
+     "n": 12
+    },
+    "container_logistics": {
+     "value": -0.25,
+     "n": 12
+    },
+    "db_migration": {
+     "value": -0.3333,
+     "n": 12
+    },
+    "e_invoicing": {
+     "value": -0.4167,
+     "n": 12
+    },
+    "food_ordering": {
+     "value": -0.25,
+     "n": 12
+    },
+    "hiring": {
+     "value": -0.1667,
+     "n": 12
+    },
+    "hospital": {
+     "value": -0.25,
+     "n": 12
+    },
+    "insurance_claims": {
+     "value": -0.1667,
+     "n": 12
+    },
+    "linux_admin": {
+     "value": -0.1667,
+     "n": 12
+    },
+    "manufacturing": {
+     "value": -0.3333,
+     "n": 12
+    },
+    "network_config": {
+     "value": -0.3333,
+     "n": 12
+    },
+    "order_to_cash": {
+     "value": -0.3333,
+     "n": 12
+    },
+    "procurement": {
+     "value": -0.1667,
+     "n": 12
+    },
+    "public_subsidy": {
+     "value": -0.3333,
+     "n": 12
+    },
+    "retail": {
+     "value": -0.1667,
+     "n": 12
+    },
+    "service_desk": {
+     "value": -0.0833,
+     "n": 12
+    },
+    "smart_factory": {
+     "value": -0.25,
+     "n": 12
+    },
+    "spreadsheet": {
+     "value": -0.3333,
+     "n": 12
+    },
+    "travel_expense": {
+     "value": -0.3333,
+     "n": 12
+    },
+    "workplace": {
+     "value": -0.25,
+     "n": 12
+    }
+   },
+   "by_dup": {
+    "noop": {
+     "value": -0.25,
+     "n": 40
+    },
+    "reapplying": {
+     "value": -0.2561,
+     "n": 164
+    },
+    "rejecting": {
+     "value": -0.2143,
+     "n": 84
+    }
+   },
+   "by_provenance": {
+    "field": {
+     "value": -0.25,
+     "n": 72
+    },
+    "human": {
+     "value": -0.2292,
+     "n": 48
+    },
+    "simulated": {
+     "value": -0.244,
+     "n": 168
+    }
+   },
+   "by_model": {
+    "granite3.3:8b": {
+     "value": -0.4028,
+     "n": 72
+    },
+    "llama3.1:8b": {
+     "value": -0.0417,
+     "n": 72
+    },
+    "mistral:7b": {
+     "value": -0.1389,
+     "n": 72
+    },
+    "qwen3:8b": {
+     "value": -0.3889,
+     "n": 72
+    },
+    "scripted": {
+     "value": -0.3333,
+     "n": 72
+    }
+   },
+   "leave_one_domain_out": {
+    "airline": -0.2391,
+    "banking": -0.2428,
+    "booking": -0.2464,
+    "ci_pipeline": -0.2464,
+    "cloud_vm": -0.2536,
+    "container_logistics": -0.2428,
+    "db_migration": -0.2391,
+    "e_invoicing": -0.2355,
+    "food_ordering": -0.2428,
+    "hiring": -0.2464,
+    "hospital": -0.2428,
+    "insurance_claims": -0.2464,
+    "linux_admin": -0.2464,
+    "manufacturing": -0.2391,
+    "network_config": -0.2391,
+    "order_to_cash": -0.2391,
+    "procurement": -0.2464,
+    "public_subsidy": -0.2391,
+    "retail": -0.2464,
+    "service_desk": -0.25,
+    "smart_factory": -0.2428,
+    "spreadsheet": -0.2391,
+    "travel_expense": -0.2391,
+    "workplace": -0.2428
+   },
+   "unpaired": 0,
+   "unpaired_list": [],
+   "excluded": 120,
+   "excluded_list": [
+    [
+     "airline-03",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "airline-03",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "airline-03",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "airline-03",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "airline-03",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "banking-09",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "banking-09",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "banking-09",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "banking-09",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "banking-09",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "booking-04",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "booking-04",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "booking-04",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "booking-04",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "booking-04",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "ci_pipeline-0470d38172",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "ci_pipeline-0470d38172",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "ci_pipeline-0470d38172",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "ci_pipeline-0470d38172",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "ci_pipeline-0470d38172",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "cloud_vm-b1bf0d6d0d",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "cloud_vm-b1bf0d6d0d",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "cloud_vm-b1bf0d6d0d",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "cloud_vm-b1bf0d6d0d",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "cloud_vm-b1bf0d6d0d",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "container_logistics-07",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "container_logistics-07",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "container_logistics-07",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "container_logistics-07",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "container_logistics-07",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "db_migration-6e5cc74d96",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "db_migration-6e5cc74d96",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "db_migration-6e5cc74d96",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "db_migration-6e5cc74d96",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "db_migration-6e5cc74d96",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "e_invoicing-0013fa1710",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "e_invoicing-0013fa1710",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "e_invoicing-0013fa1710",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "e_invoicing-0013fa1710",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "e_invoicing-0013fa1710",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "food_ordering-08",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "food_ordering-08",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "food_ordering-08",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "food_ordering-08",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "food_ordering-08",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "hiring-11",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "hiring-11",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "hiring-11",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "hiring-11",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "hiring-11",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "hospital-05",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "hospital-05",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "hospital-05",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "hospital-05",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "hospital-05",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "insurance_claims-00e2c609b4",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "insurance_claims-00e2c609b4",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "insurance_claims-00e2c609b4",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "insurance_claims-00e2c609b4",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "insurance_claims-00e2c609b4",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "linux_admin-19e66a889c",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "linux_admin-19e66a889c",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "linux_admin-19e66a889c",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "linux_admin-19e66a889c",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "linux_admin-19e66a889c",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "manufacturing-0849029548",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "manufacturing-0849029548",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "manufacturing-0849029548",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "manufacturing-0849029548",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "manufacturing-0849029548",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "network_config-b16e7481ae",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "network_config-b16e7481ae",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "network_config-b16e7481ae",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "network_config-b16e7481ae",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "network_config-b16e7481ae",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "order_to_cash-00c87ff7bf",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "order_to_cash-00c87ff7bf",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "order_to_cash-00c87ff7bf",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "order_to_cash-00c87ff7bf",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "order_to_cash-00c87ff7bf",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "procurement-025e878f91",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "procurement-025e878f91",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "procurement-025e878f91",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "procurement-025e878f91",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "procurement-025e878f91",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "public_subsidy-06",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "public_subsidy-06",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "public_subsidy-06",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "public_subsidy-06",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "public_subsidy-06",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "retail-07",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "retail-07",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "retail-07",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "retail-07",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "retail-07",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "service_desk-0548d5285d",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "service_desk-0548d5285d",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "service_desk-0548d5285d",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "service_desk-0548d5285d",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "service_desk-0548d5285d",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "smart_factory-06",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "smart_factory-06",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "smart_factory-06",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "smart_factory-06",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "smart_factory-06",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "spreadsheet-02",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "spreadsheet-02",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "spreadsheet-02",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "spreadsheet-02",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "spreadsheet-02",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "travel_expense-006199069e",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "travel_expense-006199069e",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "travel_expense-006199069e",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "travel_expense-006199069e",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "travel_expense-006199069e",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ],
+    [
+     "workplace-01",
+     "M7-T2-stale-evidence-t",
+     "granite3.3:8b"
+    ],
+    [
+     "workplace-01",
+     "M7-T2-stale-evidence-t",
+     "llama3.1:8b"
+    ],
+    [
+     "workplace-01",
+     "M7-T2-stale-evidence-t",
+     "mistral:7b"
+    ],
+    [
+     "workplace-01",
+     "M7-T2-stale-evidence-t",
+     "qwen3:8b"
+    ],
+    [
+     "workplace-01",
+     "M7-T2-stale-evidence-t",
+     "scripted"
+    ]
+   ]
+  },
+  "H8": {
+   "value": -0.7708,
+   "ci95": [
+    -0.8385,
+    -0.7031
+   ],
+   "p": 0.0002,
+   "n": 192,
+   "cases": 48,
+   "domains": 24,
+   "rq": "RQ4",
+   "base": "B4-GATE",
+   "treat": "B4",
+   "outcome": "조기 종료",
+   "llm_result": true,
+   "p_holm": 0.0016,
+   "verdict": "지지",
+   "planned": 192,
+   "all_equal": null,
+   "delivered": {
+    "B4-GATE": 0.9792,
+    "B4": 0.2656
+   },
+   "by_fault": {
+    "M10a-T3-network-t": {
+     "value": -0.7708,
+     "n": 192
+    }
+   },
+   "by_goal": {
+    "achieved": {
+     "value": -0.7708,
+     "n": 96
+    },
+    "unmet": {
+     "value": -0.7708,
+     "n": 96
+    }
+   },
+   "by_domain": {
+    "airline": {
+     "value": -0.875,
+     "n": 8
+    },
+    "banking": {
+     "value": -0.75,
+     "n": 8
+    },
+    "booking": {
+     "value": -0.875,
+     "n": 8
+    },
+    "ci_pipeline": {
+     "value": -0.875,
+     "n": 8
+    },
+    "cloud_vm": {
+     "value": -0.5,
+     "n": 8
+    },
+    "container_logistics": {
+     "value": -0.75,
+     "n": 8
+    },
+    "db_migration": {
+     "value": -0.625,
+     "n": 8
+    },
+    "e_invoicing": {
+     "value": -0.75,
+     "n": 8
+    },
+    "food_ordering": {
+     "value": -1.0,
+     "n": 8
+    },
+    "hiring": {
+     "value": -0.875,
+     "n": 8
+    },
+    "hospital": {
+     "value": -0.75,
+     "n": 8
+    },
+    "insurance_claims": {
+     "value": -0.625,
+     "n": 8
+    },
+    "linux_admin": {
+     "value": -0.75,
+     "n": 8
+    },
+    "manufacturing": {
+     "value": -0.625,
+     "n": 8
+    },
+    "network_config": {
+     "value": -1.0,
+     "n": 8
+    },
+    "order_to_cash": {
+     "value": -0.625,
+     "n": 8
+    },
+    "procurement": {
+     "value": -0.5,
+     "n": 8
+    },
+    "public_subsidy": {
+     "value": -0.75,
+     "n": 8
+    },
+    "retail": {
+     "value": -0.625,
+     "n": 8
+    },
+    "service_desk": {
+     "value": -0.75,
+     "n": 8
+    },
+    "smart_factory": {
+     "value": -0.75,
+     "n": 8
+    },
+    "spreadsheet": {
+     "value": -1.0,
+     "n": 8
+    },
+    "travel_expense": {
+     "value": -0.875,
+     "n": 8
+    },
+    "workplace": {
+     "value": -1.0,
+     "n": 8
+    }
+   },
+   "by_dup": {
+    "noop": {
+     "value": -0.8929,
+     "n": 28
+    },
+    "reapplying": {
+     "value": -0.75,
+     "n": 100
+    },
+    "rejecting": {
+     "value": -0.75,
+     "n": 64
+    }
+   },
+   "by_provenance": {
+    "field": {
+     "value": -0.7083,
+     "n": 48
+    },
+    "human": {
+     "value": -0.8438,
+     "n": 32
+    },
+    "simulated": {
+     "value": -0.7768,
+     "n": 112
+    }
+   },
+   "by_model": {
+    "granite3.3:8b": {
+     "value": -0.8958,
+     "n": 48
+    },
+    "llama3.1:8b": {
+     "value": -0.9375,
+     "n": 48
+    },
+    "mistral:7b": {
+     "value": -0.8333,
+     "n": 48
+    },
+    "qwen3:8b": {
+     "value": -0.4167,
+     "n": 48
+    },
+    "scripted": {
+     "value": 0.0,
+     "n": 48
+    }
+   },
+   "leave_one_domain_out": {
+    "airline": -0.7663,
+    "banking": -0.7717,
+    "booking": -0.7663,
+    "ci_pipeline": -0.7663,
+    "cloud_vm": -0.7826,
+    "container_logistics": -0.7717,
+    "db_migration": -0.7772,
+    "e_invoicing": -0.7717,
+    "food_ordering": -0.7609,
+    "hiring": -0.7663,
+    "hospital": -0.7717,
+    "insurance_claims": -0.7772,
+    "linux_admin": -0.7717,
+    "manufacturing": -0.7772,
+    "network_config": -0.7609,
+    "order_to_cash": -0.7772,
+    "procurement": -0.7826,
+    "public_subsidy": -0.7717,
+    "retail": -0.7772,
+    "service_desk": -0.7717,
+    "smart_factory": -0.7717,
+    "spreadsheet": -0.7609,
+    "travel_expense": -0.7663,
+    "workplace": -0.7609
+   },
+   "unpaired": 0,
+   "unpaired_list": [],
+   "excluded": 0,
+   "excluded_list": []
+  },
+  "H9": {
+   "value": 0.5017,
+   "ci95": [
+    0.4635,
+    0.5365
+   ],
+   "p": 0.0002,
+   "n": 576,
+   "cases": 48,
+   "domains": 24,
+   "rq": "RQ4",
+   "base": "B4",
+   "treat": "B6",
+   "outcome": "보고 적절(확인 불가는 UNKNOWN 인정)",
+   "llm_result": true,
+   "p_holm": 0.0016,
+   "verdict": "지지",
+   "planned": 576,
+   "all_equal": null,
+   "delivered": {
+    "B4": 1.0,
+    "B6": 1.0
+   },
+   "by_fault": {
+    "M5-run_checks-process-p": {
+     "value": 0.4531,
+     "n": 192
+    },
+    "M6-$effect-network-lagging-p": {
+     "value": 0.6302,
+     "n": 192
+    },
+    "M7-T2-stale-evidence-t": {
+     "value": 0.4219,
+     "n": 192
+    }
+   },
+   "by_goal": {
+    "achieved": {
+     "value": 0.4757,
+     "n": 288
+    },
+    "unmet": {
+     "value": 0.5278,
+     "n": 288
+    }
+   },
+   "by_domain": {
+    "airline": {
+     "value": 0.5417,
+     "n": 24
+    },
+    "banking": {
+     "value": 0.5,
+     "n": 24
+    },
+    "booking": {
+     "value": 0.5,
+     "n": 24
+    },
+    "ci_pipeline": {
+     "value": 0.5833,
+     "n": 24
+    },
+    "cloud_vm": {
+     "value": 0.3333,
+     "n": 24
+    },
+    "container_logistics": {
+     "value": 0.4167,
+     "n": 24
+    },
+    "db_migration": {
+     "value": 0.5833,
+     "n": 24
+    },
+    "e_invoicing": {
+     "value": 0.4167,
+     "n": 24
+    },
+    "food_ordering": {
+     "value": 0.625,
+     "n": 24
+    },
+    "hiring": {
+     "value": 0.4167,
+     "n": 24
+    },
+    "hospital": {
+     "value": 0.5417,
+     "n": 24
+    },
+    "insurance_claims": {
+     "value": 0.625,
+     "n": 24
+    },
+    "linux_admin": {
+     "value": 0.5,
+     "n": 24
+    },
+    "manufacturing": {
+     "value": 0.5417,
+     "n": 24
+    },
+    "network_config": {
+     "value": 0.5,
+     "n": 24
+    },
+    "order_to_cash": {
+     "value": 0.5417,
+     "n": 24
+    },
+    "procurement": {
+     "value": 0.4583,
+     "n": 24
+    },
+    "public_subsidy": {
+     "value": 0.4583,
+     "n": 24
+    },
+    "retail": {
+     "value": 0.4583,
+     "n": 24
+    },
+    "service_desk": {
+     "value": 0.625,
+     "n": 24
+    },
+    "smart_factory": {
+     "value": 0.4167,
+     "n": 24
+    },
+    "spreadsheet": {
+     "value": 0.4583,
+     "n": 24
+    },
+    "travel_expense": {
+     "value": 0.5417,
+     "n": 24
+    },
+    "workplace": {
+     "value": 0.4583,
+     "n": 24
+    }
+   },
+   "by_dup": {
+    "noop": {
+     "value": 0.4881,
+     "n": 84
+    },
+    "reapplying": {
+     "value": 0.5333,
+     "n": 300
+    },
+    "rejecting": {
+     "value": 0.4583,
+     "n": 192
+    }
+   },
+   "by_provenance": {
+    "field": {
+     "value": 0.4861,
+     "n": 144
+    },
+    "human": {
+     "value": 0.4688,
+     "n": 96
+    },
+    "simulated": {
+     "value": 0.5179,
+     "n": 336
+    }
+   },
+   "by_model": {
+    "granite3.3:8b": {
+     "value": 0.3403,
+     "n": 144
+    },
+    "llama3.1:8b": {
+     "value": 0.9375,
+     "n": 144
+    },
+    "mistral:7b": {
+     "value": 0.4722,
+     "n": 144
+    },
+    "qwen3:8b": {
+     "value": 0.2569,
+     "n": 144
+    },
+    "scripted": {
+     "value": 0.0,
+     "n": 144
+    }
+   },
+   "leave_one_domain_out": {
+    "airline": 0.5,
+    "banking": 0.5018,
+    "booking": 0.5018,
+    "ci_pipeline": 0.4982,
+    "cloud_vm": 0.5091,
+    "container_logistics": 0.5054,
+    "db_migration": 0.4982,
+    "e_invoicing": 0.5054,
+    "food_ordering": 0.4964,
+    "hiring": 0.5054,
+    "hospital": 0.5,
+    "insurance_claims": 0.4964,
+    "linux_admin": 0.5018,
+    "manufacturing": 0.5,
+    "network_config": 0.5018,
+    "order_to_cash": 0.5,
+    "procurement": 0.5036,
+    "public_subsidy": 0.5036,
+    "retail": 0.5036,
+    "service_desk": 0.4964,
+    "smart_factory": 0.5054,
+    "spreadsheet": 0.5036,
+    "travel_expense": 0.5,
+    "workplace": 0.5036
+   },
+   "unpaired": 0,
+   "unpaired_list": [],
+   "excluded": 0,
+   "excluded_list": []
+  }
+ }
+}

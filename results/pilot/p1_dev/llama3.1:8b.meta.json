@@ -1,0 +1,44 @@
+{
+ "model": "llama3.1:8b",
+ "split": "dev",
+ "commit": null,
+ "model_info": {
+  "model": "llama3.1:8b",
+  "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "details": {
+   "parent_model": "",
+   "format": "gguf",
+   "family": "llama",
+   "families": [
+    "llama"
+   ],
+   "parameter_size": "8.0B",
+   "quantization_level": "Q4_K_M",
+   "context_length": 131072,
+   "embedding_length": 4096
+  },
+  "ollama": "0.31.1",
+  "options": {
+   "temperature": 0,
+   "seed": 0,
+   "num_ctx": 16384,
+   "num_predict": 600
+  }
+ },
+ "case_ids": [
+  "airline-04",
+  "banking-03",
+  "booking-05",
+  "ci_pipeline-0003483c5f",
+  "cloud_vm-cbc1c1f470",
+  "container_logistics-04"
+ ],
+ "stats": {
+  "calls": 302,
+  "hits": 274,
+  "seconds": 465.52803897857666,
+  "prompt": 199112,
+  "gen": 19471,
+  "max_prompt": 1760
+ }
+}

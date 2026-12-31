@@ -1,0 +1,22 @@
+[project]
+name = "multi-agent-safeguard-ablation"
+version = "0.1.0"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+ontology = ["rdflib==7.1.4", "pyshacl==0.30.1", "owlrl==7.1.3"]
+dev = ["pytest==8.3.4"]
+fetch = ["pyarrow==18.1.0"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

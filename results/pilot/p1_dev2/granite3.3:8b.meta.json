@@ -1,0 +1,50 @@
+{
+ "model": "granite3.3:8b",
+ "split": "dev",
+ "commit": null,
+ "model_info": {
+  "model": "granite3.3:8b",
+  "digest": "fd429f23b90980ed1bef53b990894e7b0199331f6ae90c5650240a7d5b70f1f7",
+  "details": {
+   "parent_model": "/Users/ollama/.ollama/models/blobs/sha256-77bcee066a76dcdd10d0d123c87e32c8ec2c74e31b6ffd87ebee49c9ac215dca",
+   "format": "gguf",
+   "family": "granite",
+   "families": [
+    "granite"
+   ],
+   "parameter_size": "8.2B",
+   "quantization_level": "Q4_K_M",
+   "context_length": 131072,
+   "embedding_length": 4096
+  },
+  "ollama": "0.31.1",
+  "options": {
+   "temperature": 0,
+   "seed": 0,
+   "num_ctx": 16384,
+   "num_predict": 600
+  }
+ },
+ "case_ids": [
+  "airline-04",
+  "banking-03",
+  "booking-05",
+  "ci_pipeline-0003483c5f",
+  "cloud_vm-cbc1c1f470",
+  "container_logistics-04",
+  "db_migration-08e273667e",
+  "e_invoicing-00037f39cf",
+  "food_ordering-03",
+  "hiring-10",
+  "hospital-09",
+  "insurance_claims-00bebc5be7"
+ ],
+ "stats": {
+  "calls": 462,
+  "hits": 547,
+  "seconds": 1566.6457870006561,
+  "prompt": 549838,
+  "gen": 68058,
+  "max_prompt": 2732
+ }
+}
