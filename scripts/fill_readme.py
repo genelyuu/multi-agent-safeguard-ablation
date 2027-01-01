@@ -43,23 +43,38 @@ def table(head, rows) -> list:
             *("| " + " | ".join(map(str, r)) + " |" for r in rows)]
 
 
+def _h8_delivery(r) -> tuple:
+    return r["delivered"][r["base"]], r["delivered"][r["treat"]]
+
+
+# 설계가 treat 의 값을 거의 정하는 비교마다, 어떤 실행·채점 규칙이 결과에 개입하는지
+DESIGN = {
+    "H2": "registry는 같은 작업을 한 번만 배정하고, 위임과 결과 전달의 일시 장애를 LLM에 보이기 전에 다시 보낸다. "
+          "위임 정확은 이 규칙으로 거의 정해진다.",
+    "H3": "멱등 키가 있으면 이미 적용된 같은 요청을 다시 보내도 tool이 저장된 결과를 돌려주고 다시 적용하지 않는다. "
+          "효과 정확히 한 번은 이 규칙으로 거의 정해진다.",
+    "H9": "B6은 증거와 어긋난 필드를 다시 쓰게 하고(안내에 기대 값이 들어 있다), 남은 위반은 검증한 값으로 바꾼다. "
+          "보고 적절은 이 규칙으로 거의 정해지며, LLM이 스스로 고친 것과 받아쓴 것을 나눌 수 없다.",
+}
+
+
 def notes(cs: dict) -> list:
     out = []
     if r := cs.get("H1"):
         low, high = r["ci95"]
-        if r["verdict"] == IMPRECISE and low > 0 and r["value"] < DELTA:
-            text = (f"95% CI {interval(r)}%p는 0보다 크지만 최소 효과 δ={DELTA * 100:.0f}%p는 확립하지 못하였다. "
-                    f"따라서 \"{r['verdict']}\"이며, \"효과 없음\"이 아니다.")
+        if r["verdict"] == IMPRECISE and r["value"] < DELTA <= high:
+            text = (f"추정값 {pp(r['value'])}%p가 최소 효과 δ={DELTA * 100:.0f}%p에 못 미치고, 95% CI {interval(r)}%p가 "
+                    f"{DELTA * 100:.0f}%p에 걸친다. 최소 효과를 확립하지 못하였으므로 \"{r['verdict']}\"이며, "
+                    "\"효과 없음\"이 아니다.")
         else:
             text = f"판정은 \"{r['verdict']}\"이다(최소 효과 δ={DELTA * 100:.0f}%p)."
         values = [g["value"] for m, g in r["by_model"].items() if m != SCRIPTED]
         if values and min(values) < 0 < max(values):
             text += " LLM에 따라 차이의 부호가 갈리나, 이는 기술용 관찰이며 판정에 쓰지 않는다."
         out.append(f"- **H1.** {text}")
-    fixed = [i for i in FIXED if i in cs]
-    if fixed:
-        out.append(f"- **{'·'.join(fixed)}.** treat의 값이 설계로 거의 정해진다. 여기서 \"지지\"는 보호 장치가 없을 때 "
-                   "LLM이 그만큼 자주 실패한다는 뜻이며, LLM이 좋아졌다는 뜻이 아니다.")
+    for k in ("H2", "H3"):
+        if k in cs:
+            out.append(f"- **{k}.** {DESIGN[k]}")
     if "H4" in cs:
         out.append("- **H4.** 차이에는 자동 재시도가 timeout을 LLM에 숨기는 효과가 섞여 있다. 둘을 나누지 못한다.")
     if r := cs.get("H5"):
@@ -69,12 +84,15 @@ def notes(cs: dict) -> list:
     if r := cs.get("H7"):
         dropped = len(llm_only(r["excluded_list"]))
         out.append(f"- **H7.** 계획한 LLM 짝 {r['planned']}개 가운데 {dropped}개가 분모 밖이라 제외되어 {r['n']}개로 "
-                   "계산하였다. 분모는 실행 뒤의 실제 상태로 정해지므로, 차이는 분모에 든 trial에 한정된다.")
+                   "계산하였다. 분모는 실행 뒤의 실제 상태로 정해지며, 차이는 두 arm이 모두 분모에 든 짝에만 적용된다.")
     if r := cs.get("H8"):
-        base, treat = r["delivered"][r["base"]], r["delivered"][r["treat"]]
-        word = "떨어진다" if treat < base else "달라진다"
-        out.append(f"- **H8.** 조기 종료의 차이 {pp(r['value'])}%p는 최종 보고 전달률이 {pct(base)}에서 {pct(treat)}로 "
-                   f"{word}는 사실과 함께 읽어야 한다. 최종 보고가 전달되지 않은 trial은 조기 종료로 세지 않는다.")
+        base, treat = _h8_delivery(r)
+        word = "떨어졌다" if treat < base else "달라졌다"
+        out.append(f"- **H8.** completion gate는 점검·기록의 시도 흔적이 없으면 최종 보고를 거절한다. 조기 종료는 "
+                   f"전달되지 않은 보고를 0으로 센다. 조기 종료의 차이 {pp(r['value'])}%p는 최종 보고 전달률이 "
+                   f"{pct(base)}에서 {pct(treat)}로 {word}는 사실과 함께 읽어야 한다.")
+    if "H9" in cs:
+        out.append(f"- **H9.** {DESIGN['H9']}")
     return out
 
 
@@ -90,11 +108,12 @@ def render(data: dict) -> str:
                    [(k + (" \\*" if k in FIXED else ""), f"{r['base']} → {r['treat']}", r["outcome"], pp(r["value"]),
                      interval(r), "-" if r["p_holm"] is None else f"{r['p_holm']:.4f}", r["n"], delivery(r), r["verdict"])
                     for k, r in main.items()])
-    lines += ["", "\\* treat의 값이 설계로 거의 정해지는 비교.", "", "### 읽을 때의 주의", "", *notes(cs), "",
+    lines += ["", "\\* treat의 값이 보호 장치의 규칙으로 거의 정해지는 비교. 어떤 규칙인지는 아래에 적었다.", "", "### 읽을 때의 주의", "", *notes(cs), "",
               "### LLM별 차이(판정에 쓰지 않음)", "", "값은 %p이며 괄호는 짝의 수이다. 기술용이다.", ""]
     lines += table(("가설", *models),
-                   [(k, *(f"{pp(r['by_model'][m]['value'])} ({r['by_model'][m]['n']})" if m in r["by_model"] else "-"
-                          for m in models)) for k, r in main.items()])
+                   [(k + (f" (전달률 {delivery(r)})" if k == "H8" else ""),
+                     *(f"{pp(r['by_model'][m]['value'])} ({r['by_model'][m]['n']})" if m in r["by_model"] else "-"
+                       for m in models)) for k, r in main.items()])
     lines += ["", "자세한 값은 [보고서](report/index.html)와 [판정 출력](results/p1_verdict/p1.md)에 있다."]
     if any(len(llm_only(r["excluded_list"])) != len(r["excluded_list"]) for r in main.values()):
         lines[-1] += " 판정 출력의 \"제외\" 열은 scripted 짝까지 세며, 이 절과 보고서는 LLM 짝만 센다."
@@ -114,16 +133,17 @@ def mag(x) -> str:
 
 
 def summary(data: dict) -> str:
-    """README 첫머리의 요약. 판정이 '지지'이고 설계로 정해지지 않는 비교만 효과로 적는다."""
+    """README 첫머리의 요약. 설계로 정해지지 않고 '지지'된 비교의 관찰값을 먼저 적는다. 지지된 비교의 개수는 세지 않는다."""
     cs = data["contrasts"]
     models = [m for m in data["models"] if m != SCRIPTED]
     ok = lambda k: k in cs and cs[k]["verdict"] == "지지" and k not in FIXED
     ko, en = [], []
     if ok("H4"):
         r = cs["H4"]
-        ko.append(f"- **실행 제어.** 멱등 키 위에 자동 재시도를 더하면 일시 장애에서 정상 종결이 {pp(r['value'])}%p"
-                  f"(95% CI {_ci(r)}) 늘었다. timeout을 LLM에 숨기는 효과가 섞여 있다.")
-        en.append(f"adding automatic retry on top of idempotency keys raised clean completion by {pp(r['value'])} pp")
+        ko.append(f"- **자동 재시도.** 멱등 키 위에 자동 재시도를 더하면 일시 장애에서 정상 종결이 {pp(r['value'])}%p"
+                  f"(95% CI {_ci(r)}) 늘었다. timeout을 LLM에 숨기는 효과가 섞여 있어 둘을 나누지 못한다.")
+        en.append(f"adding automatic retry on top of idempotency keys raised clean completion by {pp(r['value'])} pp "
+                  "(this includes hiding timeouts from the LLM)")
     if ok("H6"):
         r = cs["H6"]
         ko.append(f"- **receipt 조회.** 재시도가 모두 실패한 뒤 receipt를 조회하면 지속 장애에서 보고 정확이 "
@@ -132,29 +152,34 @@ def summary(data: dict) -> str:
     if ok("H7"):
         r = cs["H7"]
         ko.append(f"- **검증한 증거.** 증거를 tool receipt와 실행 기록으로 검증하면 허위 성공이 {mag(r['value'])}%p"
-                  f"(95% CI {_ci(r, flip=True)}) 줄었다.")
-        en.append(f"verified evidence cut false success claims by {mag(r['value'])} pp")
+                  f"(95% CI {_ci(r, flip=True)}) 줄었다. 두 arm이 모두 허위 성공의 분모에 든 짝에만 적용되는 값이다.")
+        en.append(f"verified evidence cut false success claims by {mag(r['value'])} pp, in pairs where both arms "
+                  "fell in the false-success denominator")
+    cost = ""
     if r := cs.get("H8"):
         base, treat = r["delivered"][r["base"]], r["delivered"][r["treat"]]
-        ko.append(f"- **보호 장치의 대가.** completion gate는 조기 종료를 막았지만(설계상), 최종 보고 전달률이 "
-                  f"{pct(base)}에서 {pct(treat)}로 바뀌었다.")
-        cost = (f" A completion gate prevented premature reports by design, but final-report delivery went from "
-                f"{pct(base)} to {pct(treat)}.")
-    else:
-        cost = ""
+        ko.append(f"- **completion gate의 대가.** gate는 점검·기록의 시도 흔적이 없으면 최종 보고를 거절한다. 조기 종료는 "
+                  f"{mag(r['value'])}%p 줄었지만, 최종 보고 전달률이 {pct(base)}에서 {pct(treat)}로 떨어졌다. "
+                  "조기 종료는 전달되지 않은 보고를 0으로 세므로, 이 감소에는 보고가 나가지 않은 trial이 들어 있다.")
+        cost = (f" A completion gate can refuse early final reports; premature completion fell, but final-report "
+                f"delivery fell from {pct(base)} to {pct(treat)}, and undelivered reports count as zero for premature "
+                "completion.")
     if r := cs.get("H1"):
-        ko.append(f"- **prompt 지시만으로는** 차이가 {pp(r['value'])}%p(95% CI {_ci(r)})로, 판정은 \"{r['verdict']}\"이다.")
-    supported = sum(1 for r in cs.values() if r["llm_result"] and r["verdict"] == "지지")
-    total = sum(1 for r in cs.values() if r["llm_result"])
+        ko.append(f"- **prompt 지시만으로는** 차이가 {pp(r['value'])}%p(95% CI {_ci(r)})로, 최소 효과 "
+                  f"{DELTA * 100:.0f}%p를 확립하지 못하여 \"{r['verdict']}\"이다.")
     fixed = [k for k in FIXED if k in cs]
-    head = (f"평가 사례 {data['cases']}건(domain {len(data['domains'])}개), LLM {len(models)}종으로 등록한 비교 {total}개 가운데 "
-            f"{supported}개가 지지되었다. 이 중 {'·'.join(fixed)}는 결과가 설계로 거의 정해지는 비교이므로 효과로 세지 않고, "
-            "아래에는 나머지 효과와 보호 장치의 대가를 적는다.")
-    english = (f"Phase 1, with hypotheses and criteria committed before the eval, over {data['cases']} cases from {len(data['domains'])} domains and "
-               f"{len(models)} local 7–8B LLMs: {supported} of {total} LLM comparisons were supported. "
-               "Among the comparisons not fixed by design, " + "; ".join(en) + "." + cost + " "
+    head = (f"평가 사례 {data['cases']}건(domain {len(data['domains'])}개)에서 7–8B LLM {len(models)}종을 실행하였다. "
+            "정상 경로는 정답 행동을 재생하고, LLM은 장애를 처음 본 뒤의 대응과 최종 보고를 맡는다. "
+            "판정 기준은 dev pilot을 본 뒤 평가 전에 commit하였다. 아래는 설계로 정해지지 않는 비교의 관찰값이다.")
+    tail = (f"{'·'.join(fixed)}는 보호 장치의 규칙이 treat의 값을 거의 정하는 비교이다. 각 비교에 어떤 규칙이 개입하는지는 "
+            "[읽을 때의 주의](#읽을-때의-주의)에 적었다.")
+    english = (f"Phase 1 over {data['cases']} cases from {len(data['domains'])} domains with {len(models)} local 7–8B LLMs. "
+               "The normal path replays reference calls; the LLMs handle faults after they first appear and write the "
+               "final report. Criteria were set after a dev pilot and committed before the eval. "
+               "Among comparisons not fixed by design, " + "; ".join(en) + "." + cost + " "
+               f"{'/'.join(fixed)} are largely determined by the safeguard rules. H1 (prompt rules) is inconclusive. "
                "Faults are injected, most domains are not field records, and no claim is made about larger models.")
-    return "\n".join([head, "", *ko, "", f"> **English summary.** {english}"])
+    return "\n".join([head, "", *ko, "", tail, "", f"> **English summary.** {english}"])
 
 
 def _replace(text: str, start: str, end: str, block: str) -> str:

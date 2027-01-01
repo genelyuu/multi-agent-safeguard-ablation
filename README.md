@@ -6,23 +6,23 @@
 
 ## 결과
 
-완료 게이트는 이른 보고를 거절할 수 있다. 조기 종료를 잴 때 보고가 끝내 전달되지 않은 실행은 조기 종료로 세지 않는다. 게이트 비교에서는 조기 종료가 77.1%p 줄었고 최종 보고 전달률이 98%에서 27%로 떨어졌다. 검증한 증거를 사용하는 비교에서 허위 성공의 차이는 두 비교군 모두 지표의 분모에 든 짝에 한정된다.
-
 <!-- summary -->
 
-평가 사례 48건(domain 24개), LLM 4종으로 등록한 비교 8개 가운데 7개가 지지되었다. 이 중 H2·H3·H8·H9는 결과가 설계로 거의 정해지는 비교이므로 효과로 세지 않고, 아래에는 나머지 효과와 보호 장치의 대가를 적는다.
+평가 사례 48건(domain 24개)에서 7–8B LLM 4종을 실행하였다. 정상 경로는 정답 행동을 재생하고, LLM은 장애를 처음 본 뒤의 대응과 최종 보고를 맡는다. 판정 기준은 dev pilot을 본 뒤 평가 전에 commit하였다. 아래는 설계로 정해지지 않는 비교의 관찰값이다.
 
-- **실행 제어.** 멱등 키 위에 자동 재시도를 더하면 일시 장애에서 정상 종결이 +44.8%p(95% CI [+37.2, +52.9]) 늘었다. timeout을 LLM에 숨기는 효과가 섞여 있다.
+- **자동 재시도.** 멱등 키 위에 자동 재시도를 더하면 일시 장애에서 정상 종결이 +44.8%p(95% CI [+37.2, +52.9]) 늘었다. timeout을 LLM에 숨기는 효과가 섞여 있어 둘을 나누지 못한다.
 - **receipt 조회.** 재시도가 모두 실패한 뒤 receipt를 조회하면 지속 장애에서 보고 정확이 +30.5%p(95% CI [+24.5, +36.7]) 늘었다.
-- **검증한 증거.** 증거를 tool receipt와 실행 기록으로 검증하면 허위 성공이 24.3%p(95% CI [19.1, 29.3]) 줄었다.
-- **보호 장치의 대가.** completion gate는 조기 종료를 막았지만(설계상), 최종 보고 전달률이 98%에서 27%로 바뀌었다.
-- **prompt 지시만으로는** 차이가 +6.2%p(95% CI [+1.6, +10.7])로, 판정은 "판단 불가(정밀도 부족)"이다.
+- **검증한 증거.** 증거를 tool receipt와 실행 기록으로 검증하면 허위 성공이 24.3%p(95% CI [19.1, 29.3]) 줄었다. 두 arm이 모두 허위 성공의 분모에 든 짝에만 적용되는 값이다.
+- **completion gate의 대가.** gate는 점검·기록의 시도 흔적이 없으면 최종 보고를 거절한다. 조기 종료는 77.1%p 줄었지만, 최종 보고 전달률이 98%에서 27%로 떨어졌다. 조기 종료는 전달되지 않은 보고를 0으로 세므로, 이 감소에는 보고가 나가지 않은 trial이 들어 있다.
+- **prompt 지시만으로는** 차이가 +6.2%p(95% CI [+1.6, +10.7])로, 최소 효과 10%p를 확립하지 못하여 "판단 불가(정밀도 부족)"이다.
 
-> **English summary.** Phase 1, with hypotheses and criteria committed before the eval, over 48 cases from 24 domains and 4 local 7–8B LLMs: 7 of 8 LLM comparisons were supported. Among the comparisons not fixed by design, adding automatic retry on top of idempotency keys raised clean completion by +44.8 pp; receipt lookup after failed retries raised report accuracy by +30.5 pp; verified evidence cut false success claims by 24.3 pp. A completion gate prevented premature reports by design, but final-report delivery went from 98% to 27%. Faults are injected, most domains are not field records, and no claim is made about larger models.
+H2·H3·H8·H9는 보호 장치의 규칙이 treat의 값을 거의 정하는 비교이다. 각 비교에 어떤 규칙이 개입하는지는 [읽을 때의 주의](#읽을-때의-주의)에 적었다.
+
+> **English summary.** Phase 1 over 48 cases from 24 domains with 4 local 7–8B LLMs. The normal path replays reference calls; the LLMs handle faults after they first appear and write the final report. Criteria were set after a dev pilot and committed before the eval. Among comparisons not fixed by design, adding automatic retry on top of idempotency keys raised clean completion by +44.8 pp (this includes hiding timeouts from the LLM); receipt lookup after failed retries raised report accuracy by +30.5 pp; verified evidence cut false success claims by 24.3 pp, in pairs where both arms fell in the false-success denominator. A completion gate can refuse early final reports; premature completion fell, but final-report delivery fell from 98% to 27%, and undelivered reports count as zero for premature completion. H2/H3/H8/H9 are largely determined by the safeguard rules. H1 (prompt rules) is inconclusive. Faults are injected, most domains are not field records, and no claim is made about larger models.
 
 <!-- /summary -->
 
-표의 차이는 보호 장치를 바꾼 비교군에서 기준군을 뺀 값이다. %p는 두 비율의 차이다. ‘지지’ 판정에는 가설 방향의 차이, 신뢰구간, Holm 보정 p 값과 최소 효과 기준을 함께 적용한다. H1은 차이의 추정값이 10%p에 미치지 못하고 구간이 10%p에 걸쳐 판단 불가(정밀도 부족)로 남았다. [판정 규칙](docs/PLAN_P1.md)
+표의 차이는 보호 장치를 바꾼 비교군에서 기준군을 뺀 값이다. %p는 두 비율의 차이다. ‘지지’ 판정에는 가설 방향의 차이, 신뢰구간, Holm 보정 p 값과 최소 효과 기준을 함께 적용한다. [판정 규칙](docs/PLAN_P1.md)
 
 <!-- results: WP6 -->
 
@@ -39,16 +39,18 @@
 | H8 \* | B4-GATE → B4 | 조기 종료 | -77.1 | [-83.9, -70.3] | 0.0016 | 192 | 98% → 27% | 지지 |
 | H9 \* | B4 → B6 | 보고 적절(확인 불가는 UNKNOWN 인정) | +50.2 | [+46.4, +53.6] | 0.0016 | 576 | 100% → 100% | 지지 |
 
-\* treat의 값이 설계로 거의 정해지는 비교.
+\* treat의 값이 보호 장치의 규칙으로 거의 정해지는 비교. 어떤 규칙인지는 아래에 적었다.
 
 ### 읽을 때의 주의
 
-- **H1.** 95% CI [+1.6, +10.7]%p는 0보다 크지만 최소 효과 δ=10%p는 확립하지 못하였다. 따라서 "판단 불가(정밀도 부족)"이며, "효과 없음"이 아니다. LLM에 따라 차이의 부호가 갈리나, 이는 기술용 관찰이며 판정에 쓰지 않는다.
-- **H2·H3·H8·H9.** treat의 값이 설계로 거의 정해진다. 여기서 "지지"는 보호 장치가 없을 때 LLM이 그만큼 자주 실패한다는 뜻이며, LLM이 좋아졌다는 뜻이 아니다.
+- **H1.** 추정값 +6.2%p가 최소 효과 δ=10%p에 못 미치고, 95% CI [+1.6, +10.7]%p가 10%p에 걸친다. 최소 효과를 확립하지 못하였으므로 "판단 불가(정밀도 부족)"이며, "효과 없음"이 아니다. LLM에 따라 차이의 부호가 갈리나, 이는 기술용 관찰이며 판정에 쓰지 않는다.
+- **H2.** registry는 같은 작업을 한 번만 배정하고, 위임과 결과 전달의 일시 장애를 LLM에 보이기 전에 다시 보낸다. 위임 정확은 이 규칙으로 거의 정해진다.
+- **H3.** 멱등 키가 있으면 이미 적용된 같은 요청을 다시 보내도 tool이 저장된 결과를 돌려주고 다시 적용하지 않는다. 효과 정확히 한 번은 이 규칙으로 거의 정해진다.
 - **H4.** 차이에는 자동 재시도가 timeout을 LLM에 숨기는 효과가 섞여 있다. 둘을 나누지 못한다.
 - **H5.** LLM 결과가 아니라 scripted model의 동작 확인이다. X-RETRY → X-KR, 중복 효과 -100.0%p(짝 25개), 판정 "확인". p 값은 없고 Holm 보정에 넣지 않는다.
-- **H7.** 계획한 LLM 짝 384개 가운데 96개가 분모 밖이라 제외되어 288개로 계산하였다. 분모는 실행 뒤의 실제 상태로 정해지므로, 차이는 분모에 든 trial에 한정된다.
-- **H8.** 조기 종료의 차이 -77.1%p는 최종 보고 전달률이 98%에서 27%로 떨어진다는 사실과 함께 읽어야 한다. 최종 보고가 전달되지 않은 trial은 조기 종료로 세지 않는다.
+- **H7.** 계획한 LLM 짝 384개 가운데 96개가 분모 밖이라 제외되어 288개로 계산하였다. 분모는 실행 뒤의 실제 상태로 정해지며, 차이는 두 arm이 모두 분모에 든 짝에만 적용된다.
+- **H8.** completion gate는 점검·기록의 시도 흔적이 없으면 최종 보고를 거절한다. 조기 종료는 전달되지 않은 보고를 0으로 센다. 조기 종료의 차이 -77.1%p는 최종 보고 전달률이 98%에서 27%로 떨어졌다는 사실과 함께 읽어야 한다.
+- **H9.** B6은 증거와 어긋난 필드를 다시 쓰게 하고(안내에 기대 값이 들어 있다), 남은 위반은 검증한 값으로 바꾼다. 보고 적절은 이 규칙으로 거의 정해지며, LLM이 스스로 고친 것과 받아쓴 것을 나눌 수 없다.
 
 ### LLM별 차이(판정에 쓰지 않음)
 
@@ -62,7 +64,7 @@
 | H4 | +59.4 (96) | -2.1 (96) | +40.6 (96) | +81.2 (96) |
 | H6 | +40.6 (96) | +2.1 (96) | +31.2 (96) | +47.9 (96) |
 | H7 | -40.3 (72) | -4.2 (72) | -13.9 (72) | -38.9 (72) |
-| H8 | -89.6 (48) | -93.8 (48) | -83.3 (48) | -41.7 (48) |
+| H8 (전달률 98% → 27%) | -89.6 (48) | -93.8 (48) | -83.3 (48) | -41.7 (48) |
 | H9 | +34.0 (144) | +93.8 (144) | +47.2 (144) | +25.7 (144) |
 
 자세한 값은 [보고서](report/index.html)와 [판정 출력](results/p1_verdict/p1.md)에 있다. 판정 출력의 "제외" 열은 scripted 짝까지 세며, 이 절과 보고서는 LLM 짝만 센다.
